@@ -1,0 +1,76 @@
+{% extends "layouts/app.html" %}
+
+{% block title %}{{ doc.title }} · Panduan {{ app_name }}{% endblock %}
+
+{% block head %}
+{% if doc.meta.description is defined %}
+<meta name="description" content="{{ doc.meta.description }}">
+{% endif %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="{{ static('css/docs.css') }}">
+{% endblock %}
+
+{% block main_class %}docs{% endblock %}
+
+{% block content %}
+<aside class="docs-sidebar">
+  <details class="docs-menu" open>
+    <summary>Menu panduan</summary>
+    <input id="docs-filter" type="search" placeholder="Cari halaman…" aria-label="Cari halaman">
+    {% for group in groups %}
+    <div class="docs-group">
+      <h2>{{ group.name }}</h2>
+      <ul>
+        {% for p in group.pages %}
+        <li>
+          <a href="/panduan/{{ p.slug }}"
+             data-search="{{ (p.title ~ ' ' ~ p.meta.get('description', ''))|lower }}"
+             {% if p.slug == slug %}aria-current="page"{% endif %}>{{ p.title }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    <p id="docs-filter-empty" hidden>Tidak ada halaman yang cocok.</p>
+  </details>
+</aside>
+
+<article class="docs-article">
+  <header class="docs-header">
+    <h1>{{ doc.title }}</h1>
+    {% if doc.meta.description is defined %}
+    <p class="lead">{{ doc.meta.description }}</p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ doc.html }}
+  </div>
+
+  <nav class="docs-pager" aria-label="Halaman sebelumnya dan berikutnya">
+    {% if previous %}
+    <a class="prev" href="/panduan/{{ previous.slug }}"><small>Sebelumnya</small>{{ previous.title }}</a>
+    {% endif %}
+    {% if next %}
+    <a class="next" href="/panduan/{{ next.slug }}"><small>Berikutnya</small>{{ next.title }}</a>
+    {% endif %}
+  </nav>
+</article>
+
+{% if doc.toc %}
+<aside class="docs-toc" aria-label="Di halaman ini">
+  <h2>Di halaman ini</h2>
+  <ul>
+    {% for h in doc.toc %}
+    <li class="level-{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>
+    {% endfor %}
+  </ul>
+</aside>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="{{ static('js/docs.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layouts/app.html" %}
+
+{% block title %}{{ app_name }} · Framework ringan di atas FastAPI{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ static('css/docs.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Bangun API dengan FastAPI, rapi seperti Laravel.</h1>
+  <p class="lead">
+    {{ app_name }} menambahkan struktur modul, CLI, migration, autentikasi, queue, mail,
+    cache, dan halaman web ke FastAPI, tanpa membuatnya berat.
+  </p>
+  <div class="hero-actions">
+    <a class="button primary" href="/panduan/instalasi">Mulai pakai</a>
+    <a class="button" href="/panduan">Baca panduan</a>
+  </div>
+  <pre class="hero-code"><code>python manage.py make:module product
+python manage.py make:migration "create products table"
+python manage.py migrate
+python manage.py serve</code></pre>
+</section>
+
+<section class="features">
+  <a href="/panduan/membuat-fitur">
+    <h2>CRUD dalam satu perintah</h2>
+    <p>make:module membuat model, schema, repository, service, dan router lengkap.</p>
+  </a>
+  <a href="/panduan/autentikasi">
+    <h2>Autentikasi siap pakai</h2>
+    <p>Login JWT, refresh token dengan rotation, role admin/user, dan rate limiting.</p>
+  </a>
+  <a href="/panduan/queue">
+    <h2>Queue, mail, cache</h2>
+    <p>Kirim email lewat antrean dan simpan hasil hitungan tanpa perlu Redis.</p>
+  </a>
+  <a href="/panduan/halaman-web">
+    <h2>Halaman web dan Markdown</h2>
+    <p>Template Jinja2 dan konten .md, seperti situs dokumentasi ini.</p>
+  </a>
+  <a href="/panduan/testing">
+    <h2>Mudah dites</h2>
+    <p>Fixture, factory, dan fake email/queue sudah tersedia untuk pytest.</p>
+  </a>
+  <a href="/panduan/konfigurasi">
+    <h2>Berbahasa Indonesia</h2>
+    <p>Pesan error, validasi, dan CLI dalam bahasa Indonesia.</p>
+  </a>
+</section>
+{% endblock %}

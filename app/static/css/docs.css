@@ -1,0 +1,154 @@
+/* ---------- Beranda ---------- */
+
+.hero { padding: 24px 0 48px; }
+.hero h1 { max-width: 18ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { border-color: var(--accent); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+.hero-code {
+  overflow-x: auto;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 14px/1.7 ui-monospace, Consolas, monospace;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+.features a {
+  display: block;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.features a:hover { border-color: var(--accent); }
+.features h2 { margin: 0 0 6px; font-size: 17px; }
+.features p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* ---------- Halaman panduan ---------- */
+
+main.docs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 200px;
+  gap: 48px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.docs-sidebar, .docs-toc { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; }
+
+.docs-menu summary { display: none; }
+.docs-menu input {
+  width: 100%;
+  min-height: 40px;
+  margin-bottom: 16px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.docs-menu input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.docs-group h2, .docs-toc h2 {
+  margin: 20px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.docs-group:first-of-type h2 { margin-top: 0; }
+.docs-group ul, .docs-toc ul { margin: 0; padding: 0; list-style: none; }
+.docs-group a, .docs-toc a {
+  display: block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+}
+.docs-group a:hover, .docs-toc a:hover { color: var(--accent); }
+.docs-group a[aria-current="page"] { background: var(--line); color: var(--accent); font-weight: 600; }
+#docs-filter-empty { color: var(--muted); font-size: 14px; }
+
+.docs-toc { font-size: 14px; }
+.docs-toc h2 { margin-top: 0; }
+.docs-toc a { font-size: 14px; color: var(--muted); }
+.docs-toc .level-3 a { padding-left: 22px; }
+.docs-toc a.active { color: var(--accent); }
+
+.docs-article { min-width: 0; }
+.docs-article .prose { max-width: none; }
+.docs-header { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+
+.prose pre { position: relative; }
+.prose pre code.hljs { padding: 0; background: transparent; }
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 13px system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+}
+.prose pre:hover .copy-button, .copy-button:focus { opacity: 1; }
+
+.docs-pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; }
+.docs-pager a {
+  flex: 1;
+  max-width: 50%;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.docs-pager a:hover { border-color: var(--accent); }
+.docs-pager small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+.docs-pager .next { margin-left: auto; text-align: right; }
+
+@media (max-width: 1100px) {
+  main.docs { grid-template-columns: 220px minmax(0, 1fr); }
+  .docs-toc { display: none; }
+}
+
+@media (max-width: 800px) {
+  main.docs { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 16px; }
+  .docs-sidebar { position: static; max-height: none; }
+  .docs-menu { border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; }
+  .docs-menu summary { display: block; padding: 12px 0; font-weight: 600; cursor: pointer; }
+  .docs-pager { flex-direction: column; }
+  .docs-pager a { max-width: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

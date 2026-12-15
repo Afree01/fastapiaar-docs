@@ -12,12 +12,13 @@
     <a class="brand" href="/">{{ app_name }}</a>
     <nav>
       {% block nav %}
-      <a href="/docs">API docs</a>
+      <a href="/panduan">Panduan</a>
+      <a href="https://github.com/Afree01/fastapiaar">GitHub</a>
       {% endblock %}
     </nav>
   </header>
 
-  <main class="container">
+  <main class="{% block main_class %}container{% endblock %}">
     {% block content %}{% endblock %}
   </main>
 
